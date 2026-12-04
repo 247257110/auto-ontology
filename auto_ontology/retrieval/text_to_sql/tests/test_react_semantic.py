@@ -142,9 +142,9 @@ def test_a_relative_time_range_is_anchored_on_the_data_window(monkeypatch) -> No
 
 def test_the_time_anchor_is_computed_once(monkeypatch) -> None:
     from auto_ontology.retrieval.text_to_sql.react.context import ToolContext
-    from auto_ontology.retrieval.text_to_sql.react.retrieve import _time_anchor
+    from auto_ontology.retrieval.text_to_sql.react.catalog import _time_anchor
 
-    ctx = ToolContext(None, [])
+    ctx = ToolContext(connectors=[])
     ctx.semantic_context = semantic.SemanticContext(
         ir={"time_ranges": [{"expression": "最近30天", "canonical": "rolling_30d"}]}
     )
@@ -157,11 +157,11 @@ def test_the_time_anchor_is_computed_once(monkeypatch) -> None:
         resolved=[],
     )
     monkeypatch.setattr(
-        "auto_ontology.retrieval.text_to_sql.react.retrieve.resolve_time_anchor",
+        "auto_ontology.retrieval.text_to_sql.react.catalog.resolve_time_anchor",
         lambda *a, **k: anchor,
     )
     monkeypatch.setattr(
-        "auto_ontology.retrieval.text_to_sql.react.retrieve.format_time_anchor",
+        "auto_ontology.retrieval.text_to_sql.react.catalog.format_time_anchor",
         lambda _anchor: "## Time anchoring",
     )
 
